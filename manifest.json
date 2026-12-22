@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Temp Chat",
+  "version": "0.1.0",
+  "description": "Core script for auto-toggling temporary chat",
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "auto-temp-chat@example.com",
+      "strict_min_version": "109.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["storage.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
